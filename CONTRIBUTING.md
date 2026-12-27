@@ -4,7 +4,7 @@ Thanks for helping keep this kit small and honest.
 
 ## Scope
 
-This repo is a **companion** to [CafeQR](https://github.com/firstlyaman-ui/cafeqr): guest URL build/parse, a tiny CLI, and an optional QR SVG helper. Prefer fixes and small APIs over new product features that belong in the main app.
+This repo is a **companion** to [CafeQR](https://github.com/firstlyaman-ui/Cafes): guest URL build/parse, a tiny CLI, and an optional QR SVG helper. Prefer fixes and small APIs over new product features that belong in the main app.
 
 ## Setup
 

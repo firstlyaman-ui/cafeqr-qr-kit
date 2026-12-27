@@ -1,6 +1,6 @@
 # cafeqr-qr-kit
 
-Tiny TypeScript companion toolkit for **[CafeQR](https://github.com/firstlyaman-ui/cafeqr)** guest table URLs and printable QR helpers.
+Tiny TypeScript companion toolkit for **[CafeQR](https://github.com/firstlyaman-ui/Cafes)** guest table URLs and printable QR helpers.
 
 CafeQR itself is the Expo app + API. This package only builds and parses the guest paths CafeQR already uses (`/c/{slug}/t/{table}`), plus an optional SVG QR helper via the `qrcode` peer dependency.
 
@@ -21,6 +21,8 @@ npm install qrcode
 ## API
 
 ### `buildGuestUrl({ customerOrigin, slug, table })`
+
+`customerOrigin` must be an `https:` URL (`http:` is accepted only for `localhost` or `127.0.0.1`) and must not contain credentials. It is normalized to its origin, so any path, query, or fragment is dropped. `table` must be an integer or a string of 1–4 digits; invalid values throw.
 
 ```ts
 import { buildGuestUrl } from "@firstlyaman-ui/cafeqr-qr-kit";
@@ -50,7 +52,7 @@ Also accepts a full URL; the pathname is extracted first.
 ### Helpers
 
 - `buildGuestPath(slug, table)` → `/c/{slug}/t/{table}`
-- `padTable(table)` → two-digit table id
+- `padTable(table)` → two-digit table id (throws on empty, non-numeric, negative, fractional, or >4-digit input)
 - `normalizeSlug(slug)` → lowercase slug
 
 ### Optional: `guestUrlToSvg(text, options?)`
@@ -98,7 +100,7 @@ npm test
 
 ## Related
 
-- App: [firstlyaman-ui/cafeqr](https://github.com/firstlyaman-ui/cafeqr)
+- App: [firstlyaman-ui/Cafes](https://github.com/firstlyaman-ui/Cafes)
 - Demo: [cafeqred.vercel.app](https://cafeqred.vercel.app)
 
 ## License
